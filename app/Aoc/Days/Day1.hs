@@ -2,26 +2,20 @@ module Aoc.Days.Day1 (day1) where
 
 import Aoc.Answer (Day (..), Parser, mkPart)
 import Control.Arrow ((&&&))
-import Data.List (group, sort, sortBy)
-import Data.Ord (Down (Down), comparing)
+import Data.List (group, sort, sortOn)
+import Data.Ord (Down (Down))
 import Text.Megaparsec (sepEndBy)
 import Text.Megaparsec.Char (char)
 import Text.Megaparsec.Char.Lexer (decimal)
 
-data FrequencyOrder = Least | Most
-
 part1 :: [Int] -> Int
-part1 = topKMultiplied Most
+part1 = productOfTop3 . sortOn (Down . snd) . frequencies
 
 part2 :: [Int] -> Int
-part2 = topKMultiplied Least
+part2 = productOfTop3 . sortOn snd . frequencies
 
-topKMultiplied :: FrequencyOrder -> [Int] -> Int
-topKMultiplied order = foldl' (*) 1 . map fst . take 3 . sortBy cmp . frequencies
-  where
-    cmp = case order of
-      Least -> comparing snd
-      Most -> comparing (Down . snd)
+productOfTop3 :: [(Int, Int)] -> Int
+productOfTop3 = product . map fst . take 3
 
 frequencies :: [Int] -> [(Int, Int)]
 frequencies = map (head &&& length) . group . sort
