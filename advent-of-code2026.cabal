@@ -54,6 +54,7 @@ executable advent-of-code2026
   other-modules:
     Aoc.Answer
     Aoc.Days.Day1
+    Aoc.Days.Day2
 
   -- LANGUAGE extensions used by modules in this package.
   -- other-extensions:
